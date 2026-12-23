@@ -1,50 +1,38 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%            READ THIS TO GET IT TO COMPILE CORRECTLY                %%%%%%%%%%%%
+%%%%%%%%                     ACADEMIC CV WITH BIBTEX                        %%%%%%%%%%%%
 %%%%%%%%                                                                    %%%%%%%%%%%%
+%%%%%%%% A moderncv academic CV that lists all publications from a single   %%%%%%%%%%%%
+%%%%%%%% .bib file. Each entry is placed with \bibentry{key} and the lists  %%%%%%%%%%%%
+%%%%%%%% count down within each section, newest first.                      %%%%%%%%%%%%
+%%%%%%%% github.com/austindowney/Academic-CV-with-BibTeX                    %%%%%%%%%%%%
 %%%%%%%%                                                                    %%%%%%%%%%%%
-%%%%%%%% To get it to compile it is a 3-step process                        %%%%%%%%%%%%
-%%%%%%%% 1) Build and compile (F5 in TexStudio) to generate the .aux file   %%%%%%%%%%%%
-%%%%%%%% 2) Run bibtex (F8 or Tools>Commands>BibTeX in TexStudio)           %%%%%%%%%%%%
-%%%%%%%% 1) Build and compile (F5 in TexStudio) to generate the PDF         %%%%%%%%%%%%
-%%%%%%%% 																	%%%%%%%%%%%%
+%%%%%%%% Compiles with pdflatex or xelatex. 								%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\documentclass[letterpaper]{moderncv}
+\documentclass[letterpaper]{moderncv} % also loads url and hyperref, so they are not loaded again below
 
-%%%%%%%%%%%%%% define the colors of the CV  %%%%%%%%%%%%%%%%%
-% must be done before setting the style of the CV
-\definecolor{color1}{RGB}{160 0, 10} % USC Garnet, with a little more red
-\definecolor{color2}{RGB}{0,0,0} % black used for title 
-\newcommand{\blueLink}[1]{\textcolor[rgb]{0.02,0.27,0.68}{#1}} %blue used for external links
+%%%%%%%%%%%%%% define the colors of the CV, must be done before setting the style  %%%%%%%%%%%%%%%%%
+\definecolor{color1}{RGB}{160,0,10} % USC Garnet, with a little more red
+\definecolor{color2}{RGB}{0,0,0}    % black used for the title
+\newcommand{\blueLink}[1]{\textcolor[rgb]{0.02,0.27,0.68}{#1}} % blue used for external links
 
-%%%%%%%%%%%%%% Set the style of the CV  %%%%%%%%%%%%%%%%%
-\moderncvstyle{classic} 
+%%%%%%%%%%%%%% set the style of the CV  %%%%%%%%%%%%%%%%%
+\moderncvstyle{classic}
 
-%%%%%%%%%%%%%% adding packages for BibTeX publications  %%%%%%%%%%%%%%%%%
-\usepackage{url}
-\usepackage{bibentry}
-\makeatletter\let\saved@bibitem\@bibitem\makeatother
-%\usepackage[colorlinks=true,breaklinks=true]{hyperref}		% commented out as is already in modern CV
-\makeatletter\let\@bibitem\saved@bibitem\makeatother
-\usepackage[numbers]{natbib}											% added to get rid of the "\lonely item" error. everything in this list works [square,sort,comma,numbers]
+%%%%%%%%%%%%%% packages  %%%%%%%%%%%%%%%%%
+\usepackage[numbers]{natbib}  % needed by bibentry, gets rid of the "Lonely \item" error
+\usepackage{bibentry}         % lists the publications from publications.bib
+\usepackage[left=0.5in, right=1in, top=1in, bottom=1in]{geometry} % page margins
+\usepackage[bottom]{footmisc} % allows the date footnote on the last page
+\usepackage{enumitem}         % adjusts the indent of the publication lists, set locally at each list
+\usepackage{refcount}         % reverse numbering in the etaremune lists below
+\usepackage{lmodern}          % fixes "pdfTeX error (font expansion): auto expansion is only possible with scalable fonts"
 
-%%%%%%%%%%%%%% adding packages for formatting and other basic functions  %%%%%%%%%%%%%%%%%
-\usepackage[left=0.5in, right=1in, top=1in, bottom=1in]{geometry} % defining the page margins
-\usepackage[bottom]{footmisc}	% added for the footnote to allow the date on the last page
-\usepackage{enumitem}			% added for adjusting the indent of publications. adjusted locally at each list
-\usepackage{adjustbox}
-\usepackage{lmodern} % Added August 2024 after an update in some package caused the error "pdfTeX error (font expansion): auto expansion is only possible with scalable".
+%%%%%%%%%%%%%% line breaks in the references  %%%%%%%%%%%%%%%%%
+\renewcommand{\UrlBigBreaks}{\do\:\do\/\do\-} % DOIs and URLs break after : / - instead of running into the margin
+\setlength{\emergencystretch}{3em}            % long author lists wrap instead of running into the margin
 
-%%%%%%%%%%%%%% Added to break long URLs in Bibtex  %%%%%%%%%%%%%%%%%
-% taken from:
-% 1) user570593 in https://tex.stackexchange.com/questions/115690/urls-in-bibliography-latex-not-breaking-line-as-expected
-% 2) https://norwied.wordpress.com/2012/07/10/how-to-break-long-urls-in-bibtex/
-% Note that I get conflicts if I add the hyperref package
-\def\UrlBreaks{\do\/\do-}
-\usepackage{breakurl}
-
-%%%%%%%%%%%%%%  a reimplementation of etaremune using enumitem that enables custom labels %%%%%%%%%%%%%%%%%
-\usepackage{refcount}
+%%%%%%%%%%%%%% a reimplementation of etaremune using enumitem that enables custom labels  %%%%%%%%%%%%%%%%%
 \makeatletter
 \AddEnumerateCounter*{\reversearabic}{\@reversearabic}{2}
 \newcommand{\reversearabic}[1]{\expandafter\@reversearabic\csname c@#1\endcsname}
@@ -62,12 +50,10 @@
 }
 \makeatother
 
+%%%%%%%%%%%%%% setting up the document  %%%%%%%%%%%%%%%%%
+\setlength{\hintscolumnwidth}{2.9cm} % width of the left column
 
-%%%%%%%%%%%%%% Setting up the document  %%%%%%%%%%%%%%%%%
-
-\setlength{\hintscolumnwidth}{2.9cm} % change width of left colomn
-
-% Build a command for the date-modified footnote
+% command for the date-modified footnote
 \newcommand\blfootnote[1]{%
  \begingroup
  \renewcommand\thefootnote{}\footnote{#1}%
@@ -75,25 +61,21 @@
  \endgroup
 }
 
-
-
-%% define the personal data used in the CV
+%%%%%%%%%%%%%% personal data used in the CV  %%%%%%%%%%%%%%%%%
 \firstname{Joe}
 \familyname{Smith}
 \title{Curriculum Vitae}
-\address{University}{City in a State} 
-\email{email@University.edu} 
+\address{University}{City in a State}
+\email{email@University.edu}
 \homepage{www.Research.University.edu}
-\extrainfo{\faGithub \hspace{0.01ex} \httplink{github.com/Joe Smith} \\
-\faLinkedin \hspace{0.01ex} \httplink{www.linkedin.com/in/Joe-Smith} 
-}
+\extrainfo{\githubsocialsymbol\httpslink{github.com/JoeSmith}\\
+           \linkedinsocialsymbol\httpslink{www.linkedin.com/in/Joe-Smith}}
 
-% PDF metadata
+% PDF metadata, set after moderncv loads hyperref at the end of the preamble
 \AfterPreamble{\hypersetup{
  pdfauthor={Joe Smith},
  pdftitle={CV for Joe Smith},
- pdfsubject={Detailed academic curriculum vitae (CV) for Joe Smith},
- urlcolor=blue
+ pdfsubject={Detailed academic curriculum vitae (CV) for Joe Smith}
 }}
 
 \begin{document}
